@@ -1,0 +1,52 @@
+# Brewfile for macOS setup
+
+# Fonts
+cask "font-fira-mono-nerd-font"
+
+# CLI tools - Modern replacements
+brew "bat"              # cat replacement with syntax highlighting
+brew "eza"              # ls replacement
+brew "zoxide"           # cd replacement with smart directory jumping
+brew "fd"               # find replacement
+brew "ripgrep"          # grep replacement
+brew "btop"             # top replacement
+brew "fastfetch"        # neofetch replacement
+brew "fzf"              # fuzzy finder
+brew "jq"               # JSON processor
+brew "tabiew"           # TUI viewer for CSV, parquet, and other tabular data
+brew "unar"             # Archive extractor (zip, rar, 7z, ...); detects filename encodings
+
+# Development tools
+brew "uv"               # Python package installer
+brew "ruff"             # Python linter
+brew "direnv"           # Environment variable management
+brew "rust"             # Rust programming language
+brew "starship"         # Cross-shell prompt
+brew "pre-commit"       # Pre-commit hooks framework
+brew "betterleaks"       # Memory leak detection tool
+brew "herdr"            # Terminal workspace manager for AI coding agents
+brew "delta"            # Git diff viewer
+brew "poppler"          # PDF tools (pdftotext, pdftoppm, pdfinfo); lets Claude Code read PDF pages
+brew "cspell"           # Spell checker for code; registers the shared config (see 3.create_symlinks.sh)
+# tmux is no longer used: herdr has replaced it
+# brew "tmux"             # Terminal multiplexer
+
+# neovim related
+brew "neovim"           # Text editor
+brew "lazygit"          # mainly for lazyvim
+brew "tree-sitter-cli"  # mainly for lazyvim
+
+# Applications
+cask "google-chrome"
+cask "visual-studio-code"
+cask "deepl"
+cask "ghostty"
+cask "grammarly-desktop"
+cask "claude-code"
+cask "docker-desktop"
+
+# experimental / optional
+cask "displaylink" # for multi screen
+cask "codex"
+cask "claude"
+cask "chatgpt" # switch to just use atlas

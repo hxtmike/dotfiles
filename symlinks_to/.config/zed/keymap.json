@@ -1,0 +1,94 @@
+// Zed keymap
+//
+// Documentation: https://zed.dev/docs/key-bindings
+// Zed's own bindings: run `zed: open default keymap` from the command palette.
+//
+// Everything here follows LazyVim's default mappings, with space as the
+// leader key. Only the most used keys are bound; add more from LazyVim's
+// table when the need comes up.
+//
+// A binding only applies where its "context" matches, so the file is split
+// by where the keys work:
+//   1. Leader keys: everywhere except where text is typed
+//   2. In the editor, vim normal / visual mode
+//   3. In a side or bottom panel
+//   4. In the file tree
+[
+  // ── 1. Leader keys: everywhere except where text is typed ───────────────
+  // The editor in vim normal / visual mode, plus anything that is neither
+  // an editor nor a terminal: file tree, git panel, outline, an empty pane.
+  // Every text box is an editor, so space still types a space in insert
+  // mode, in a search box, in the agent's message box and in the terminal.
+  // This is the context Zed's own vim keymap uses for its space bindings.
+  {
+    "context": "VimControl && !menu || !Editor && !Terminal",
+    "bindings": {
+      // Space alone does nothing; Zed's vim keymap moves the cursor right.
+      // While space is bound alone, Zed waits only 1 s for the next key and
+      // then closes the which-key menu.
+      "space": null,
+
+      // Find
+      //   a file, by typing part of its name
+      //   (LazyVim: <leader><space> and <leader>ff)
+      "space space": "file_finder::Toggle",
+      "space f f": "file_finder::Toggle",
+      //   text, across the whole project (LazyVim: <leader>/)
+      "space /": "pane::DeploySearch",
+
+      // File tree: jump into it (LazyVim: <leader>e)
+      "space e": "project_panel::ToggleFocus",
+
+      // Git: open every uncommitted change as one diff in the editor area,
+      // then move focus to the git panel's file list
+      // (LazyVim: <leader>gg opens lazygit)
+      "space g g": ["action::Sequence", ["git::Diff", "git_panel::ToggleFocus"]],
+
+      // Tabs: close the current one (LazyVim: <leader>bd deletes the buffer)
+      "space b d": "pane::CloseActiveItem",
+    },
+  },
+
+  // ── 2. In the editor, vim normal / visual mode ──────────────────────────
+  // Insert mode is not affected: ctrl-h is backspace.
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      // Tabs: previous / next (LazyVim: H and L switch buffers). This
+      // replaces vim's own H / L, which jump to the top / bottom of the
+      // screen.
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem",
+
+      // Windows: move to the editor or panel on that side
+      // (LazyVim: <C-h> <C-j> <C-k> <C-l>)
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+    },
+  },
+
+  // ── 3. In a side or bottom panel (file tree, git panel, ...) ────────────
+  // The same window keys, so ctrl-l leaves a left panel for the editor.
+  {
+    "context": "Dock",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+    },
+  },
+
+  // ── 4. In the file tree ─────────────────────────────────────────────────
+  // The key that opened it also closes it and returns to the editor
+  // (LazyVim: <leader>e toggles the explorer). Must stay below section 1:
+  // both match here, and the later binding wins.
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space e": "workspace::ToggleLeftDock",
+    },
+  },
+]

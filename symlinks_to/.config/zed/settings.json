@@ -1,0 +1,218 @@
+// Zed settings. Defaults: run `zed: open default settings` from the command
+// palette. How the VS Code configuration maps to this file, and what could
+// not be carried over: see README.md beside this file.
+{
+  // ── Extensions ──────────────────────────────────────────────────────────
+  // Installed automatically on start-up
+  "auto_install_extensions": {
+    // Monokai colour themes
+    "zedokai": true,
+    // File icons
+    "material-icon-theme": true,
+    // TOML syntax and language server
+    "toml": true,
+    // Coloured CSV columns
+    "rainbow-csv": true,
+    // Markdown linting
+    "markdownlint": true,
+    // Dockerfile and Compose syntax
+    "dockerfile": true,
+    "docker-compose": true,
+    // SQL syntax only; not a database client
+    "sql": true,
+    // Spell checking; configured in symlinks_to/.config/cspell/cspell.json
+    "cspell": true
+  },
+
+  // ── Theme and icons ─────────────────────────────────────────────────────
+  // "mode" picks which of the two is used; "system" would follow macOS
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Zedokai Classic",
+  },
+  // Per-theme colour tweaks, keyed by theme name
+  "theme_overrides": {
+    "Zedokai Classic": {
+      // Pink rulers
+      "editor.wrap_guide": "#ff4081",
+      "editor.active_wrap_guide": "#ff4081",
+      // Tinted background behind errors and warnings. The last two hex
+      // digits are opacity (33 = 20%).
+      "error.background": "#f9267233",
+      "warning.background": "#fd971f33",
+      // Background of the vim mode label in the status bar, one colour per
+      // mode. Zed cannot recolour the whole bar per mode. The colours are
+      // LazyVim's default status line (lualine with tokyonight-moon).
+      "vim.normal.background": "#82aaff",
+      "vim.insert.background": "#c3e88d",
+      "vim.visual.background": "#c099ff",
+      "vim.replace.background": "#ff757f",
+      "vim.mode.text": "#1b1d2b"
+    }
+  },
+  "icon_theme": "Material Icon Theme",
+
+  // ── Fonts and size ──────────────────────────────────────────────────────
+  "buffer_font_family": "FiraMono Nerd Font Mono",
+  // Slightly heavier than regular (400)
+  "buffer_font_weight": 500,
+  // UI and editor text are sized separately, in pixels
+  "ui_font_size": 16,
+  "buffer_font_size": 10,
+
+  // ── Editor display ──────────────────────────────────────────────────────
+  "relative_line_numbers": "enabled",
+  // Rulers; coloured in "theme_overrides" above
+  "wrap_guides": [
+    80,
+    110
+  ],
+  // Wrap long lines at the window edge
+  "soft_wrap": "editor_width",
+  // Show every space and tab
+  "show_whitespaces": "all",
+  // Pin the enclosing class/function at the top while scrolling
+  "sticky_scroll": {
+    "enabled": true
+  },
+  // Lines shown above and below each change in a multibuffer, e.g. the
+  // project diff; Zed's default is 2
+  "excerpt_context_lines": 10,
+  "minimap": {
+    "show": "always"
+  },
+  // Error and warning messages at the end of the line they belong to
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+      "max_severity": "warning"
+    }
+  },
+  // Mark a tab when its file has errors or warnings
+  "tabs": {
+    "show_diagnostics": "all"
+  },
+
+  // ── Editing and files ───────────────────────────────────────────────────
+  // Save 1 s after the last edit
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 1000
+    }
+  },
+  // LF line endings
+  "line_ending": "prefer_lf",
+
+  // ── Windows ─────────────────────────────────────────────────────────────
+  // `zed <path>` in a shell opens a new window, unless -e or -n says otherwise
+  "cli_default_open_behavior": "new_window",
+
+  // ── Panels ──────────────────────────────────────────────────────────────
+  // Side panels on the left, the agent panel on the right; Zed's default is
+  // the other way round
+  "project_panel": {
+    // One row per folder, no "a/b/c" chains
+    "auto_fold_dirs": false,
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left",
+    // Clicking a changed file opens its own diff, which shows the whole file
+    "entry_primary_click_action": "file_diff"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+
+  // ── Git ─────────────────────────────────────────────────────────────────
+  // Fetch from the remote in the background, every minute
+  "git": {
+    "auto_fetch": {
+      "enabled": true
+    }
+  },
+
+  // ── Python ──────────────────────────────────────────────────────────────
+  // Zed ships basedpyright (type checking, completion) and ruff (linting,
+  // formatting). Both read the project's own configuration first.
+  "languages": {
+    "Python": {
+      // Inlay hints: grey text the editor inserts into the code, never
+      // saved to the file
+      "inlay_hints": {
+        "enabled": true
+      }
+    }
+  },
+  "lsp": {
+    "basedpyright": {
+      "settings": {
+        "basedpyright": {
+          "analysis": {
+            // Also hint generic types, `list[int]()` for `list()`; the
+            // other three kinds of hint are on by default
+            "inlayHints": {
+              "genericTypes": true
+            }
+          }
+        }
+      }
+    }
+  },
+
+  // ── Vim and keymap ──────────────────────────────────────────────────────
+  // Built-in vim emulation; key bindings are in keymap.json
+  "vim_mode": true,
+  // After the first key of a multi-key binding, list the keys that can
+  // follow, like which-key.nvim; off by default
+  "which_key": {
+    "enabled": true,
+  },
+
+  // ── Terminal ────────────────────────────────────────────────────────────
+  "terminal": {
+    // To the right of the editor rather than below it
+    "dock": "right",
+    "blinking": "on",
+    "max_scroll_history_lines": 100000,
+    // Lines scrolled per mouse-wheel step
+    "scroll_multiplier": 3.0,
+    // zsh as a login, interactive shell so .zprofile and .zshrc both load
+    "shell": {
+      "with_arguments": {
+        "program": "/bin/zsh",
+        "args": ["-l", "-i"]
+      }
+    },
+    // Never activate a Python virtualenv; the shell (direnv) decides
+    "detect_venv": "off"
+  },
+
+  // ── AI ──────────────────────────────────────────────────────────────────
+  // Inline grey-text suggestions while typing are on by default and come
+  // from Zed's own model (needs a Zed sign-in)
+  // Claude Code as an agent inside Zed, installed from Zed's agent registry
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "agent": {
+    "dock": "right",
+    // The sidebar that lists agent threads, on the right as well
+    "threads_sidebar": {
+      "position": "right"
+    }
+  },
+
+  // ── Privacy ─────────────────────────────────────────────────────────
+  // Send nothing to Zed
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+}

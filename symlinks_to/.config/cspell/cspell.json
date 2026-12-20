@@ -1,0 +1,42 @@
+// cspell configuration shared by every tool that is not VS Code: the Zed
+// CSpell extension and the `cspell` command line.
+//
+// Linked to ~/.config/cspell/cspell.json and registered once per machine as
+// a global configuration with:
+//   cspell link add ~/.config/cspell/cspell.json
+// so it applies in every project, including those with no cspell file.
+//
+// VS Code keeps the same values in its own settings (cSpell.* in
+// symlinks_to/vscode/settings.json). Both read the same word list, so a word
+// added in one editor is known in the other.
+//
+// A machine may register further global configurations beside this one, for
+// word lists that do not belong in this repository; cspell merges them.
+{
+  "version": "0.2",
+  // British English (VS Code: cSpell.language)
+  "language": "en-GB",
+  // Personal word list (VS Code: cSpell.customDictionaries). "addWords" lets
+  // the "add to dictionary" quick fix write to the file.
+  "dictionaryDefinitions": [
+    {
+      "name": "universal-dict",
+      "path": "~/.config/cspell/universal-dict.txt",
+      "addWords": true
+    }
+  ],
+  // Dictionaries used for every file type (VS Code: cSpell.dictionaries).
+  // All but the first ship with cspell.
+  "dictionaries": [
+    "universal-dict",
+    "python", "python-common",
+    "data-science", "data-science-models", "data-science-tools",
+    "rust", "rust-crates",
+    "sql", "docker", "git",
+    "software-term-suggestions", "softwareTerms", "software-tools",
+    "networking-terms", "web-services", "computing-acronyms", "coding-compound-terms",
+    "companies"
+  ]
+  // Nothing to set: VS Code's cSpell.import of @cspell/dict-en-gb from a CDN.
+  // cspell ships an en-GB dictionary and enables it for "language" above.
+}

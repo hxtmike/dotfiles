@@ -1,0 +1,136 @@
+# universal dict
+
+# variation
+vendored
+vendoring
+
+# abbreviation
+anth
+creds
+highspeed
+incl
+resp
+timespec
+srcs
+stdlib
+
+# theme
+Fira
+Monokai
+
+# cli tools
+betterleaks
+direnv
+envrc
+gh
+gitconfig
+glab
+herdr
+lazygit
+neofetch
+pdfplumber
+starship
+vimcmd
+zdiff
+
+# software
+bitwarden
+cowork
+fastfetch
+ghostty
+Gsheets
+gworkspace
+jamf
+postico
+snowsql
+tabiew
+teamviewer
+worktrees
+
+# python
+aiometer
+cythonize
+docstrings
+dotenv
+ipynb
+mypy
+plotlyjs
+pycache
+pylintrc
+rcfile
+venv
+
+# pandas
+unsuffixed
+lsuffix
+rsuffix
+tseries
+
+# db
+dbhost
+dbpass
+dbport
+dbuser
+
+# data science
+colname
+colnames
+kron
+rawfile
+backtest
+
+# graph related
+addopts
+aggfunc
+bargap
+bordercolor
+borderwidth
+colorway
+dtick
+edgecolor
+figsize
+floatfmt
+gridcolor
+histnorm
+hovertemplate
+linecolor
+makespan
+nbinsx
+showarrow
+showgrid
+showlegend
+showline
+sqltypes
+testpaths
+tickfont
+tickformat
+tunnelblick
+twingate
+unnormalised
+vline
+vrect
+xanchor
+xaxes
+xaxis
+xbins
+xref
+yanchor
+yaxes
+yaxis
+yref
+yshift
+zeroline
+
+# ai related
+automode
+mtok
+DEEPSEEK
+genai
+Kimi
+litellm
+mistralai
+Ollama
+OPENROUTER
+
+# unclassified
+relativedelta
