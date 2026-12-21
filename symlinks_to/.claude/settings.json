@@ -103,7 +103,7 @@
           },
           {
             "type": "command",
-            "command": "echo 'Reply in the CLAUDE.md \"Response Style\" structure: Outcome, Your next step, Details, then Changed / Verified / Not verified at the end of a task.'"
+            "command": "echo 'Reply using the CLAUDE.md \"Response Style\" structure: Outcome, Asks, Details (if needed), and Changed / Verified / Not verified only at the end of tasks that edited files or ran commands. Use a bulleted or numbered list under every heading.'"
           }
         ]
       }
