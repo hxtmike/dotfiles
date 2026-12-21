@@ -11,6 +11,8 @@ if [[ "$(uname)" == "Darwin" ]]; then
         if command -v uv &> /dev/null; then
             echo "🐍 Upgrading uv tools..."
             uv tool upgrade --all
+            echo "🧹 Pruning uv cache..."
+            uv cache prune
         fi
         echo "✅ done"
     }
@@ -26,6 +28,8 @@ elif grep -qiE "microsoft|wsl" /proc/version &> /dev/null; then
         if command -v uv &> /dev/null; then
             echo "🐍 Upgrading uv tools..."
             uv tool upgrade --all
+            echo "🧹 Pruning uv cache..."
+            uv cache prune
         fi
         echo "✅ done"
     }
