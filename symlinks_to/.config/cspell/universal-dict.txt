@@ -48,6 +48,7 @@ teamviewer
 worktrees
 
 # python
+relativedelta
 aiometer
 cythonize
 docstrings
@@ -134,4 +135,3 @@ Ollama
 OPENROUTER
 
 # unclassified
-relativedelta
