@@ -9,15 +9,15 @@
 ## Response Style
 
 - **Structure every reply** in this order, with these headings (in the reply's language):
-  1. **Outcome**: the answer or what was done, in 1-3 plain sentences; no preamble, no restating
-     the request
-  2. **Your next step**: numbered decisions or actions only I can take (review, approve, run a
-     command), in the order to do them; or "none"
+  1. **Outcome**: the answer or what was done; no preamble, no restating the request
+  2. **Asks**: numbered decisions or actions only I can take (review, approve, run a command), in
+     the order to do them; or "none"
   3. **Details** (only if needed): reasons and context, ordered by what matters to me, not by the
      order things were found
   4. **Changed / Verified / Not verified** (only at the end of a task that edited files or ran
      commands): one line per change as `path — what changed, and why`, at most about six lines;
      what was run and what it proves; what was not checked, or "nothing"
+  - Under each heading, use a bulleted or numbered list; do not write prose paragraphs.
   - Exception: on a short turn not reasoned through first, work forward to the conclusion rather
     than asserting it before reaching it
 - On first use, say in a few words what each tool, file or term is, unless I named it or it is
