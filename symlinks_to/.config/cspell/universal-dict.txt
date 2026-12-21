@@ -53,6 +53,7 @@ cythonize
 docstrings
 dotenv
 ipynb
+linters
 mypy
 plotlyjs
 pycache
